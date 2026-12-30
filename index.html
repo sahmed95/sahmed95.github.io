@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shabab Ahmed | Economics, University of Washington</title>
+<meta name="description" content="Shabab Ahmed, Ph.D. candidate in Economics at the University of Washington. Research in contract theory, structural estimation, and high-dimensional demand estimation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#F4F2EC;
+    --paper:#12141C;
+    --cobalt:#5B7CFF;
+    --signal:#FF7A47;
+    --line:#2A2D3A;
+    --faint:#9A9DAD;
+    --maxw:880px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    font-size:12.5px;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* signature: 2x2 payoff-grid mark, used as a recurring device */
+  .mark{
+    display:inline-grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:1fr 1fr;
+    gap:3px;
+    width:14px; height:14px;
+    flex:none;
+  }
+  .mark span{background:var(--ink); opacity:0.15;}
+  .mark span:nth-child(1){background:var(--cobalt); opacity:1;}
+
+  /* nav */
+  header{
+    position:sticky; top:0; z-index:10;
+    background:rgba(18,20,28,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:60px;
+  }
+  .nav-name{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px;}
+  .nav-links{display:flex; gap:26px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    text-decoration:none;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--faint);
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .nav-links a:hover{color:var(--ink); border-color:var(--cobalt);}
+  .nav-toggle{display:none;}
+
+  /* hero */
+  .hero{padding:88px 28px 64px;}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 220px;
+    gap:44px;
+    align-items:start;
+  }
+  .hero-photo img{
+    width:100%; aspect-ratio:1/1; object-fit:cover;
+    border:1px solid var(--line);
+    filter:grayscale(15%);
+  }
+  @media (max-width:640px){
+    .hero-grid{grid-template-columns:1fr; gap:28px;}
+    .hero-photo{width:140px; order:-1;}
+  }
+  .hero .mono{color:var(--cobalt); margin-bottom:18px; display:flex; align-items:center; gap:9px;}
+  .hero h1{font-size:clamp(38px,6vw,58px); line-height:1.04;}
+  .hero .role{
+    font-family:'Inter',sans-serif; font-weight:500;
+    color:var(--faint); font-size:19px; margin-top:14px;
+  }
+  .hero .thesis{
+    margin-top:30px; max-width:620px;
+    font-size:19px; line-height:1.55;
+    border-left:2px solid var(--cobalt);
+    padding-left:18px;
+  }
+  .hero .cta-row{margin-top:34px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px;
+    text-transform:uppercase; letter-spacing:0.06em;
+    padding:11px 18px; text-decoration:none;
+    border:1px solid var(--ink); border-radius:2px;
+    transition:background .15s ease, color .15s ease;
+  }
+  .btn.primary{background:var(--ink); color:var(--paper);}
+  .btn.primary:hover{background:var(--cobalt); border-color:var(--cobalt);}
+  .btn.ghost:hover{background:var(--ink); color:var(--paper);}
+
+  section{padding:56px 0; border-top:1px solid var(--line);}
+  section.wrap:not(.hero){padding-top:56px; padding-bottom:56px;}
+  footer.wrap{padding-top:30px; padding-bottom:50px;}
+  .section-head{display:flex; align-items:center; gap:10px; margin-bottom:26px;}
+  .section-head h2{font-size:22px;}
+
+  /* about */
+  .about p{max-width:640px; color:var(--faint);}
+  .about p:last-child{margin-bottom:0;}
+
+  /* research: matrix-style cards */
+  .research-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .research-card{background:var(--paper); padding:22px 24px;}
+  .research-card .tag{color:var(--cobalt); margin-bottom:10px; display:block;}
+  .research-card h3{font-size:17px; font-weight:600; margin-bottom:8px;}
+  .research-card p{margin:0; color:var(--faint); font-size:15px;}
+  .jmp{
+    grid-column:1 / -1;
+    background:var(--ink); color:var(--paper);
+    padding:26px 24px;
+  }
+  .jmp .tag{color:#2E4BFF; margin-bottom:10px; display:block;}
+  .jmp h3{font-size:19px; color:var(--paper); margin-bottom:10px;}
+  .jmp p{color:#4A4D5C; margin:0; font-size:15px;}
+  .jmp a{color:var(--paper); text-decoration:underline; text-underline-offset:3px;}
+
+  /* publications / working papers list */
+  .paper-list{list-style:none; margin:0; padding:0;}
+  .paper-list li{
+    display:flex; gap:18px; padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .paper-list li:last-child{border-bottom:none;}
+  .paper-year{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--faint);
+    flex:none; width:52px; padding-top:2px;
+  }
+  .paper-body h3{font-size:16px; font-weight:600; margin-bottom:5px;}
+  .paper-body p{margin:0; color:var(--faint); font-size:14.5px;}
+
+  /* teaching */
+  .teach-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:16px 0; border-bottom:1px solid var(--line); gap:16px; flex-wrap:wrap;
+  }
+  .teach-row:last-child{border-bottom:none;}
+  .teach-row h3{font-size:16px; font-weight:600;}
+  .teach-row .role-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--faint);
+    text-transform:uppercase; letter-spacing:0.05em;
+  }
+
+  /* contact */
+  .contact-links{display:flex; flex-wrap:wrap; gap:14px; margin-top:20px;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:30px 0 50px;
+    color:var(--faint);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+  }
+
+  @media (max-width:640px){
+    .nav-links{
+      position:fixed; inset:60px 0 auto 0; background:var(--paper);
+      flex-direction:column; gap:0; border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .2s ease;
+    }
+    .nav-links.open{max-height:260px;}
+    .nav-links li{border-top:1px solid var(--line);}
+    .nav-links a{display:block; padding:14px 28px;}
+    .nav-toggle{
+      display:block; background:none; border:none; cursor:pointer;
+      font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase;
+      letter-spacing:0.06em; color:var(--ink);
+    }
+    .research-grid{grid-template-columns:1fr;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <span class="nav-name">Shabab Ahmed</span>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="more.html">More</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap" style="border-top:none;">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="mono"><span class="mark"><span></span><span></span><span></span><span></span></span> Ph.D. Candidate, Economics</div>
+        <h1>Shabab Ahmed</h1>
+        <p class="role">University of Washington &nbsp;·&nbsp; Open to Full-Time Roles</p>
+        <p class="thesis">
+          I work in demand estimation and contract theory. As an Economist Intern at Amazon, I
+          estimated demand for a product before launch. My current research uses a flexible demand
+          model that lets the data, rather than assumptions about which products compete, determine
+          how customers switch between products. With hundreds of products, that flexibility creates
+          too many parameters for standard methods, so I use machine learning to make estimation
+          feasible. I am applying this to merger simulation using retail cereal data. My theory
+          research studies incentives when today's actions change tomorrow's objectives or
+          constraints, as in NFL tanking or year-end budget spending.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="Ahmed_Shabab_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+          <a class="btn ghost" href="chapter2-paper.pdf" target="_blank" rel="noopener">Job Market Paper</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="portrait.jpg" alt="Shabab Ahmed">
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap about">
+    <div class="section-head">
+      <span class="mark"><span></span><span></span><span></span><span></span></span>
+      <h2>About</h2>
+    </div>
+    <p>
+      I am a Ph.D. candidate in Economics at the University of Washington, advised by
+      <a href="https://econ.washington.edu/people/fahad-khalil" style="text-decoration:underline; text-underline-offset:3px;" target="_blank" rel="noopener">Fahad Khalil</a>
+      and <a href="https://econ.washington.edu/people/jacques-lawarree" style="text-decoration:underline; text-underline-offset:3px;" target="_blank" rel="noopener">Jacques Lawarrée</a>.
+      I expect to graduate in Spring 2027, and I am on the industry job market this year.
+    </p>
+    <p>
+      I hold an M.A. in Economics and an M.S. in Applied Mathematics from UW. I also have a B.A. in
+      Mathematics and Economics from Colby College, where I graduated Magna Cum Laude and was elected
+      to Phi Beta Kappa.
+    </p>
+  </section>
+
+  <section id="experience" class="wrap">
+    <div class="section-head">
+      <span class="mark"><span></span><span></span><span></span><span></span></span>
+      <h2>Experience</h2>
+    </div>
+    <div class="teach-row">
+      <h3>Economist Intern, Amazon</h3>
+      <span class="role-tag">Bellevue, WA · Jul–Oct 2025</span>
+    </div>
+    <p style="color:var(--faint); font-size:15px; margin-top:4px; margin-bottom:0;">
+      At Amazon, I worked on pricing for a product before it launched. I estimated how
+      customers choose between product configurations at different prices, using a large survey and a
+      discrete choice model. I used reduced-form regressions to decide which customer characteristics
+      and interactions entered the model. With no observed market data, I tied the estimates to
+      outside benchmarks
+      and adjusted for hypothetical bias using published estimates. I also built a Python
+      tool that gave projected market share and revenue as a range, which the team used to compare
+      pricing and product options. I presented the work to senior leadership across several teams.
+    </p>
+  </section>
+
+  <section id="research" class="wrap">
+    <div class="section-head">
+      <span class="mark"><span></span><span></span><span></span><span></span></span>
+      <h2>Research</h2>
+    </div>
+
+    <p class="mono" style="color:var(--faint); margin-bottom:18px;">Dissertation Chapters</p>
+    <div class="research-grid">
+      <div class="jmp">
+        <span class="tag mono">Job Market Paper</span>
+        <h3>Spend Now or Later? Dynamic Moral Hazard with a Fixed Budget</h3>
+        <p style="font-style:italic; color:var(--paper); margin-bottom:10px;">
+          When effort can't be observed, who should control how a fixed budget gets spent, the agent
+          doing the work, or the organization that set it?
+        </p>
+        <p>
+          I develop a model that explains patterns like budget hoarding and end-of-year spending spikes
+          as rational responses to the incentives needed to motivate effort that can't be directly
+          observed. When the agent controls how a fixed budget is spent, he saves it for the period he
+          expects to work hardest, concentrating resources at the end. When the organization controls
+          spending instead, it spends more early, prioritizing early success to build momentum.
+          Shifting control to the agent costs the organization some profit, but can raise welfare
+          when money only moderately reduces the cost of effort.
+        </p>
+        <p style="margin-top:10px;">
+          <a href="chapter2-paper.pdf" target="_blank" rel="noopener">Paper →</a>
+          &nbsp;&nbsp;
+          <a href="https://github.com/sahmed95/Fixed-Budget-MH" target="_blank" rel="noopener">Repo →</a>
+        </p>
+        <div style="border:1px solid #D8D4C9; border-radius:4px; padding:16px 16px 10px; margin-top:18px;">
+          <img src="chapter2-figure.png" alt="Chart showing the welfare gain from agent-controlled spending versus organization-controlled spending, across different values of how effective money is at reducing effort cost" style="width:100%; display:block; border-radius:2px;">
+          <p style="color:#4A4D5C; font-size:13px; margin:10px 2px 4px; line-height:1.5;">
+            Letting the agent control spending raises welfare across most of the range, though the
+            effect is small, and reverses once money becomes very effective at reducing effort cost.
+          </p>
+        </div>
+      </div>
+      <div class="research-card">
+        <span class="tag mono">Dissertation Chapter</span>
+        <h3>High-Dimensional Instrumental Variables Estimation of the Almost Ideal Demand System</h3>
+        <p style="font-style:italic; margin-bottom:10px;">
+          Was a classic model of consumer demand abandoned because it doesn't work with today's huge
+          datasets, or because it hadn't been combined with the right tools to make it work?
+        </p>
+        <p>
+          The Almost Ideal Demand System, a widely used model of consumer demand from 1980, has largely
+          been abandoned for use with modern retail data. Modern datasets often cover hundreds of
+          products at once, and the model's parameters grow quickly as the number of products grows.
+          I argue the model was sidelined because it hadn't been combined with modern machine learning
+          techniques. I adapt a debiased Lasso estimator that regularizes both the endogenous regressors
+          and the many instruments, then corrects for the bias that regularization introduces.
+          Simulations show the estimator recovers stable price elasticities where standard methods fail.
+          I am extending the estimator to merger simulation to test whether predicted merger price
+          effects depend on the choice of demand model.
+        </p>
+        <p style="margin-top:10px;">
+          <a href="chapter3-paper.pdf" style="text-decoration:underline; text-underline-offset:3px; color:var(--cobalt); font-size:14px;" target="_blank" rel="noopener">Paper →</a>
+          &nbsp;&nbsp;
+          <a href="https://github.com/sahmed95/Almost-Ideal-Demand-System-HD-IV" style="text-decoration:underline; text-underline-offset:3px; color:var(--cobalt); font-size:14px;" target="_blank" rel="noopener">Repo →</a>
+        </p>
+        <div style="border:1px solid var(--line); border-radius:4px; padding:16px 16px 10px; margin-top:18px;">
+          <img src="chapter3-figure.png" alt="Chart showing RMSE of the own-price coefficient across nine estimators as the number of goods approaches the sample size" style="width:100%; display:block; border-radius:2px;">
+          <p style="color:var(--faint); font-size:13px; margin:10px 2px 4px; line-height:1.5;">
+            As the number of goods approaches the sample size, error in the own-price coefficient explodes
+            for most estimators. The ridge and cross-fitted variants of the debiased estimator stay
+            accurate throughout.
+          </p>
+        </div>
+      </div>
+      <div class="research-card">
+        <span class="tag mono">Dissertation Chapter</span>
+        <h3>Tanking from the Start: Dynamic Moral Hazard with Change in Preference</h3>
+        <p style="font-style:italic; margin-bottom:10px;">
+          Does a team try less today just because it might start tanking tomorrow?
+        </p>
+        <p>
+          I study a contracting model where an organization may become indifferent to winning after an
+          early failure. Using the NFL draft as a case study, where teams eliminated from contention can
+          benefit from losing through better draft position, I show that a higher probability of this
+          shift reduces effort today. This "tanking" happens even before the team is eliminated from
+          playoff contention. The effect compounds over time: weaker teams, already more likely to face
+          the shift, pull back further and grow even weaker, resulting in a vicious cycle. I also show
+          how this pattern can be eliminated, for instance if losing carries no benefit at all. A
+          <a href="#work-in-progress" style="text-decoration:underline; text-underline-offset:3px; color:var(--cobalt);">companion project</a> tests the main prediction in NBA data.
+        </p>
+        <p style="margin-top:10px;">
+          <a href="chapter1-paper.pdf" style="text-decoration:underline; text-underline-offset:3px; color:var(--cobalt); font-size:14px;" target="_blank" rel="noopener">Paper →</a>
+          &nbsp;&nbsp;
+          <a href="https://github.com/sahmed95/Tanking-from-the-Start-Dynamic-Moral-Hazard-with-Change-in-Preference" style="text-decoration:underline; text-underline-offset:3px; color:var(--cobalt); font-size:14px;" target="_blank" rel="noopener">Repo →</a>
+        </p>
+        <div style="border:1px solid var(--line); border-radius:4px; padding:16px 16px 10px; margin-top:18px;">
+          <img src="chapter1-figure.png" alt="Chart showing first-period effort declining as the probability of a preference change rises" style="width:100%; display:block; border-radius:2px;">
+          <p style="color:var(--faint); font-size:13px; margin:10px 2px 4px; line-height:1.5;">
+            First-period effort (blue) declines as the probability of a preference change rises, even
+            though that change hasn't happened yet.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work-in-progress" class="wrap" style="scroll-margin-top:61px;">
+    <div class="section-head">
+      <span class="mark"><span></span><span></span><span></span><span></span></span>
+      <h2>Work in Progress</h2>
+    </div>
+    <ul class="paper-list">
+      <li>
+        <span class="paper-year">2026</span>
+        <div class="paper-body">
+          <h3><a href="papers/Ahmed_Empirical_Tanking.pdf" style="text-decoration:underline; text-underline-offset:3px; color:var(--cobalt);" target="_blank" rel="noopener">Empirical Tanking</a></h3>
+          <p>
+            Tests the main prediction of <em>Tanking from the Start</em> in NBA data, 2005-06 to 2024-25.
+            Within a season, teams play their five best players less as their chance of missing the
+            postseason rises. A chance 0.1 higher goes with about 1.1 fewer minutes per game for the top
+            five combined. Earlier studies find a decline after elimination. In line with the theory, the
+            decline I document starts before it. However, about four fifths of the decline comes from top players missing long
+            stretches. The data cannot tell an injury from a season-ending shutdown. Final win totals also
+            fit the theory: fewer teams finish just below the postseason cutoff and more finish far below
+            it. The evidence matches the prediction but cannot show that the draft's reward for losing is
+            the cause.
+          </p>
+          <div style="border:1px solid var(--line); border-radius:4px; padding:16px 16px 10px; margin-top:18px;">
+            <img src="empirical-tanking-figure.png" alt="Two binned scatter plots showing the minutes share of a team's five best players falling as its chance of missing the postseason rises, pooled across teams and within a team-season" style="width:100%; display:block; border-radius:2px;">
+            <p style="color:var(--faint); font-size:13px; margin:10px 2px 4px; line-height:1.5;">
+              The share of minutes going to a team's five best players falls as its chance of missing the
+              postseason rises. The right panel compares each game with the same team's season average.
+            </p>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="more" class="wrap">
+    <p style="color:var(--faint);">Earlier projects, teaching, other experience and side projects are on the
+      <a href="more.html" style="text-decoration:underline; text-underline-offset:3px; color:var(--cobalt);">More</a> page.</p>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="section-head">
+      <span class="mark"><span></span><span></span><span></span><span></span></span>
+      <h2>Contact</h2>
+    </div>
+    <p>Reach me by email, or find my CV and profiles below.</p>
+    <div class="contact-links">
+      <a class="btn ghost" href="mailto:sahmed95@uw.edu">UW Email</a>
+      <a class="btn ghost" href="mailto:shababahmed1995@gmail.com">Personal Email</a>
+      <a class="btn ghost" href="Ahmed_Shabab_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/shabab-ahmed-1bb928194/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/sahmed95" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  © <span id="year"></span> Shabab Ahmed · Last updated December 2026
+</footer>
+
+<script>
+  // Old links to sections that moved to the More page
+  if (['#projects','#teaching','#other-experience','#miscellaneous'].includes(location.hash)) {
+    location.replace('more.html' + location.hash);
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+</body>
+</html>

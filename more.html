@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>More | Shabab Ahmed</title>
+<meta name="description" content="Shabab Ahmed, Ph.D. candidate in Economics at the University of Washington. Research in contract theory, structural estimation, and high-dimensional demand estimation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#F4F2EC;
+    --paper:#12141C;
+    --cobalt:#5B7CFF;
+    --signal:#FF7A47;
+    --line:#2A2D3A;
+    --faint:#9A9DAD;
+    --maxw:880px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    font-size:12.5px;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* signature: 2x2 payoff-grid mark, used as a recurring device */
+  .mark{
+    display:inline-grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:1fr 1fr;
+    gap:3px;
+    width:14px; height:14px;
+    flex:none;
+  }
+  .mark span{background:var(--ink); opacity:0.15;}
+  .mark span:nth-child(1){background:var(--cobalt); opacity:1;}
+
+  /* nav */
+  header{
+    position:sticky; top:0; z-index:10;
+    background:rgba(18,20,28,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:60px;
+  }
+  .nav-name{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px;}
+  .nav-links{display:flex; gap:26px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    text-decoration:none;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--faint);
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .nav-links a:hover{color:var(--ink); border-color:var(--cobalt);}
+  .nav-toggle{display:none;}
+
+  /* hero */
+  .hero{padding:88px 28px 64px;}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 220px;
+    gap:44px;
+    align-items:start;
+  }
+  .hero-photo img{
+    width:100%; aspect-ratio:1/1; object-fit:cover;
+    border:1px solid var(--line);
+    filter:grayscale(15%);
+  }
+  @media (max-width:640px){
+    .hero-grid{grid-template-columns:1fr; gap:28px;}
+    .hero-photo{width:140px; order:-1;}
+  }
+  .hero .mono{color:var(--cobalt); margin-bottom:18px; display:flex; align-items:center; gap:9px;}
+  .hero h1{font-size:clamp(38px,6vw,58px); line-height:1.04;}
+  .hero .role{
+    font-family:'Inter',sans-serif; font-weight:500;
+    color:var(--faint); font-size:19px; margin-top:14px;
+  }
+  .hero .thesis{
+    margin-top:30px; max-width:620px;
+    font-size:19px; line-height:1.55;
+    border-left:2px solid var(--cobalt);
+    padding-left:18px;
+  }
+  .hero .cta-row{margin-top:34px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px;
+    text-transform:uppercase; letter-spacing:0.06em;
+    padding:11px 18px; text-decoration:none;
+    border:1px solid var(--ink); border-radius:2px;
+    transition:background .15s ease, color .15s ease;
+  }
+  .btn.primary{background:var(--ink); color:var(--paper);}
+  .btn.primary:hover{background:var(--cobalt); border-color:var(--cobalt);}
+  .btn.ghost:hover{background:var(--ink); color:var(--paper);}
+
+  section{padding:56px 0; border-top:1px solid var(--line);}
+  section.wrap:not(.hero){padding-top:56px; padding-bottom:56px;}
+  footer.wrap{padding-top:30px; padding-bottom:50px;}
+  .section-head{display:flex; align-items:center; gap:10px; margin-bottom:26px;}
+  .section-head h2{font-size:22px;}
+
+  /* about */
+  .about p{max-width:640px; color:var(--faint);}
+  .about p:last-child{margin-bottom:0;}
+
+  /* research: matrix-style cards */
+  .research-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .research-card{background:var(--paper); padding:22px 24px;}
+  .research-card .tag{color:var(--cobalt); margin-bottom:10px; display:block;}
+  .research-card h3{font-size:17px; font-weight:600; margin-bottom:8px;}
+  .research-card p{margin:0; color:var(--faint); font-size:15px;}
+  .jmp{
+    grid-column:1 / -1;
+    background:var(--ink); color:var(--paper);
+    padding:26px 24px;
+  }
+  .jmp .tag{color:#2E4BFF; margin-bottom:10px; display:block;}
+  .jmp h3{font-size:19px; color:var(--paper); margin-bottom:10px;}
+  .jmp p{color:#4A4D5C; margin:0; font-size:15px;}
+  .jmp a{color:var(--paper); text-decoration:underline; text-underline-offset:3px;}
+
+  /* publications / working papers list */
+  .paper-list{list-style:none; margin:0; padding:0;}
+  .paper-list li{
+    display:flex; gap:18px; padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .paper-list li:last-child{border-bottom:none;}
+  .paper-year{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--faint);
+    flex:none; width:52px; padding-top:2px;
+  }
+  .paper-body h3{font-size:16px; font-weight:600; margin-bottom:5px;}
+  .paper-body p{margin:0; color:var(--faint); font-size:14.5px;}
+
+  /* teaching */
+  .teach-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:16px 0; border-bottom:1px solid var(--line); gap:16px; flex-wrap:wrap;
+  }
+  .teach-row:last-child{border-bottom:none;}
+  .teach-row h3{font-size:16px; font-weight:600;}
+  .teach-row .role-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--faint);
+    text-transform:uppercase; letter-spacing:0.05em;
+  }
+
+  /* contact */
+  .contact-links{display:flex; flex-wrap:wrap; gap:14px; margin-top:20px;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:30px 0 50px;
+    color:var(--faint);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+  }
+
+  @media (max-width:640px){
+    .nav-links{
+      position:fixed; inset:60px 0 auto 0; background:var(--paper);
+      flex-direction:column; gap:0; border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .2s ease;
+    }
+    .nav-links.open{max-height:260px;}
+    .nav-links li{border-top:1px solid var(--line);}
+    .nav-links a{display:block; padding:14px 28px;}
+    .nav-toggle{
+      display:block; background:none; border:none; cursor:pointer;
+      font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase;
+      letter-spacing:0.06em; color:var(--ink);
+    }
+    .research-grid{grid-template-columns:1fr;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+
+<header>
+  <nav class="wrap">
+    <a class="nav-name" href="index.html" style="text-decoration:none; color:inherit;">Shabab Ahmed</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#research">Research</a></li>
+      <li><a href="more.html">More</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section id="projects" class="wrap" style="border-top:none; padding-top:72px;">
+    <div class="section-head">
+      <span class="mark"><span></span><span></span><span></span><span></span></span>
+      <h2>Earlier projects</h2>
+    </div>
+    <ul class="paper-list">
+      <li>
+        <span class="paper-year">2020</span>
+        <div class="paper-body">
+          <h3>NBA Decade Comparison: PCA and Machine Learning Analysis</h3>
+          <p style="font-style:italic; margin-bottom:8px;">
+            Does a player's box-score stat line carry a hidden signature of their era or position, or
+            does it mostly just reflect how good they are?
+          </p>
+          <p>
+            With a classmate, I built classifiers on 13,000 player-season observations from Basketball
+            Reference, using roughly 95 features per player. PCA showed the first two components capture
+            about 60% of the variance in the data. Using that feature space to directly classify a
+            player's era or position was only modestly successful: about 38% accuracy for decade and 50%
+            for position. This suggests box-score stats alone don't cleanly separate eras or roles.
+            Predicting a player's Win Shares quartile worked much better: a model trained only on 1990s
+            players correctly classified held-out 1990s players into the right quartile 72.6% of the time,
+            cross-validated over 50 iterations.
+          </p>
+          <p style="margin-top:6px;"><a href="https://github.com/sahmed95/NBA-Decade-Comparison" style="text-decoration:underline; text-underline-offset:3px; color:var(--cobalt);" target="_blank" rel="noopener">View project →</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="paper-year">2019</span>
+        <div class="paper-body">
+          <h3>Game Theory in Cricket</h3>
+          <p style="font-style:italic; margin-bottom:8px;">
+            Do professional athletes actually play the mixed strategies that game theory predicts?
+          </p>
+          <p>
+            Most tests of mixed-strategy Nash equilibrium rely on lab experiments, which often fail to
+            show that real people behave as the theory predicts. Professional sports offer a better
+            setting. For my honors thesis, I built a game-theoretic model of bowler-batsman strategy in
+            cricket. I tested it in Stata against real match data, hand-coded from commentary of the 2017
+            ICC Champions Trophy. In a simplified model, players' actual strategy frequencies matched the
+            model's Nash equilibrium predictions within one standard deviation, providing direct evidence
+            of equilibrium play. The match, however, breaks down in a richer strategy set: bowlers were
+            predicted to almost never throw one pitch type, yet did so over a third of the time.
+          </p>
+          <p style="margin-top:6px;"><a href="https://github.com/sahmed95/Game-Theory-in-Cricket" style="text-decoration:underline; text-underline-offset:3px; color:var(--cobalt);" target="_blank" rel="noopener">View project →</a></p>
+        </div>
+      </li>
+    </ul>
+    <div style="margin-top:24px;">
+      <a class="btn ghost" href="https://github.com/sahmed95" target="_blank" rel="noopener">More on GitHub →</a>
+    </div>
+  </section>
+
+  <section id="teaching" class="wrap">
+    <div class="section-head">
+      <span class="mark"><span></span><span></span><span></span><span></span></span>
+      <h2>Teaching</h2>
+    </div>
+    <div class="teach-row">
+      <h3>ECON 485: Game Theory</h3>
+      <span class="role-tag">Independent Instructor · UW</span>
+    </div>
+    <div class="teach-row">
+      <h3>ECON 200: Introduction to Microeconomics</h3>
+      <span class="role-tag">Independent Instructor · UW</span>
+    </div>
+    <div class="teach-row">
+      <h3>BBUS 310: Managerial Economics</h3>
+      <span class="role-tag">Independent Instructor · UW</span>
+    </div>
+    <div class="teach-row">
+      <h3>Graduate &amp; Undergraduate Economics, various courses</h3>
+      <span class="role-tag">Teaching Assistant · UW · 2019–present</span>
+    </div>
+  </section>
+
+  <section id="other-experience" class="wrap">
+    <div class="section-head">
+      <span class="mark"><span></span><span></span><span></span><span></span></span>
+      <h2>Other Experience</h2>
+    </div>
+    <div class="teach-row">
+      <h3>Summer Study Section Instructor</h3>
+      <span class="role-tag">UW Math &amp; Science Upward Bound · Summer 2024 &amp; Summer 2026</span>
+    </div>
+    <p style="color:var(--faint); font-size:15px; margin-top:4px; margin-bottom:20px;">Mentored students through independent research projects. Guided a hands-on solar car build.</p>
+    <div class="teach-row">
+      <h3>Intramural Referee</h3>
+      <span class="role-tag">UW Recreation · 2023</span>
+    </div>
+    <p style="color:var(--faint); font-size:15px; margin-top:4px; margin-bottom:0;">Officiated soccer games, including playoff matches, and handled on-field conflicts.</p>
+  </section>
+
+  <section id="miscellaneous" class="wrap">
+    <div class="section-head">
+      <span class="mark"><span></span><span></span><span></span><span></span></span>
+      <h2>Miscellaneous</h2>
+    </div>
+    <ul class="paper-list">
+      <li>
+        <span class="paper-year">2023</span>
+        <div class="paper-body">
+          <h3><a href="grecian-computer-writeup.pdf" style="text-decoration:underline; text-underline-offset:3px; color:var(--cobalt);" target="_blank" rel="noopener">Grecian Computer</a></h3>
+          <p>
+            A wooden puzzle I received as a Christmas present in 2023. Five stacked dials must be turned
+            until every column of numbers adds to the same total. I wrote a Python script to find the
+            solution.
+          </p>
+          <p style="margin-top:6px;"><a href="https://sahmed95.github.io/Miscellaneous/grecian-computer/" style="text-decoration:underline; text-underline-offset:3px; color:var(--cobalt);" target="_blank" rel="noopener">Try it →</a>&nbsp;&nbsp;
+            <a href="https://github.com/sahmed95/Miscellaneous/tree/main/grecian-computer" style="text-decoration:underline; text-underline-offset:3px; color:var(--cobalt);" target="_blank" rel="noopener">Code →</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="paper-year">2026</span>
+        <div class="paper-body">
+          <h3>Battleworld</h3>
+          <p>An interactive fan atlas of Marvel's Secret Wars (2015). Clicking a region of the map shows who lives there and which comics to read. You can also follow the main story issue by issue.</p>
+          <p style="margin-top:6px;"><a href="https://sahmed95.github.io/battleworld/" style="text-decoration:underline; text-underline-offset:3px; color:var(--cobalt);" target="_blank" rel="noopener">Visit site →</a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  © <span id="year"></span> Shabab Ahmed · Last updated December 2026
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+
+</body>
+</html>
